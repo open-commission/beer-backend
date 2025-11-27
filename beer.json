@@ -1,0 +1,1118 @@
+{
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "schemes": [
+    "https"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0"
+  },
+  "basePath": "/",
+  "paths": {
+    "/admin/alert/handle": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "HandleAlert",
+        "operationId": "handleAlert",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "alertId",
+                "action",
+                "remark"
+              ],
+              "properties": {
+                "action": {
+                  "description": "处理动作",
+                  "type": "string"
+                },
+                "alertId": {
+                  "description": "报警ID",
+                  "type": "integer"
+                },
+                "remark": {
+                  "description": "备注",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/alert/policy": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "SetAlertPolicy",
+        "operationId": "setAlertPolicy",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "policyId",
+                "name",
+                "condition",
+                "threshold",
+                "action"
+              ],
+              "properties": {
+                "action": {
+                  "description": "动作",
+                  "type": "string"
+                },
+                "condition": {
+                  "description": "触发条件",
+                  "type": "string"
+                },
+                "name": {
+                  "description": "策略名称",
+                  "type": "string"
+                },
+                "policyId": {
+                  "description": "策略ID（更新时使用）",
+                  "type": "integer"
+                },
+                "threshold": {
+                  "description": "阈值",
+                  "type": "number"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/device/start": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "StartDevice",
+        "operationId": "startDevice",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "deviceId"
+              ],
+              "properties": {
+                "deviceId": {
+                  "description": "设备ID",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/device/status": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "GetDeviceStatus",
+        "operationId": "getDeviceStatus",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "设备状态",
+                  "type": "object",
+                  "required": [
+                    "deviceId",
+                    "status",
+                    "temperature",
+                    "humidity",
+                    "lastUpdated"
+                  ],
+                  "properties": {
+                    "deviceId": {
+                      "description": "设备ID",
+                      "type": "string"
+                    },
+                    "humidity": {
+                      "description": "湿度",
+                      "type": "number"
+                    },
+                    "lastUpdated": {
+                      "description": "最后更新时间",
+                      "type": "integer"
+                    },
+                    "status": {
+                      "description": "状态: running/stopped/error",
+                      "type": "string"
+                    },
+                    "temperature": {
+                      "description": "温度",
+                      "type": "number"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/device/stop": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "StopDevice",
+        "operationId": "stopDevice",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "deviceId"
+              ],
+              "properties": {
+                "deviceId": {
+                  "description": "设备ID",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/purchase": {
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "ManagePurchaseInfo",
+        "operationId": "managePurchaseInfo",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "recordId",
+                "userId",
+                "beerType",
+                "quantity",
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "description": "金额",
+                  "type": "number"
+                },
+                "beerType": {
+                  "description": "啤酒类型",
+                  "type": "string"
+                },
+                "quantity": {
+                  "description": "数量",
+                  "type": "integer"
+                },
+                "recordId": {
+                  "description": "记录ID（更新时使用）",
+                  "type": "integer"
+                },
+                "userId": {
+                  "description": "用户ID",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/user": {
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "ManageUser",
+        "operationId": "manageUser",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "userId",
+                "username",
+                "email",
+                "phone",
+                "status"
+              ],
+              "properties": {
+                "email": {
+                  "description": "邮箱",
+                  "type": "string"
+                },
+                "phone": {
+                  "description": "手机号",
+                  "type": "string"
+                },
+                "status": {
+                  "description": "状态: active/inactive",
+                  "type": "string"
+                },
+                "userId": {
+                  "description": "用户ID（更新时使用）",
+                  "type": "integer"
+                },
+                "username": {
+                  "description": "用户名",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/user/balance": {
+      "put": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "ManageUserBalance",
+        "operationId": "manageUserBalance",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "userId",
+                "operation",
+                "amount"
+              ],
+              "properties": {
+                "amount": {
+                  "description": "金额",
+                  "type": "number"
+                },
+                "operation": {
+                  "description": "操作类型: add/subtract/set",
+                  "type": "string"
+                },
+                "userId": {
+                  "description": "用户ID",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "GetUsersList",
+        "operationId": "getUsersList",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "用户列表",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "userId",
+                      "username",
+                      "email",
+                      "balance"
+                    ],
+                    "properties": {
+                      "balance": {
+                        "description": "余额",
+                        "type": "number"
+                      },
+                      "email": {
+                        "description": "邮箱",
+                        "type": "string"
+                      },
+                      "userId": {
+                        "description": "用户ID",
+                        "type": "integer"
+                      },
+                      "username": {
+                        "description": "用户名",
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/admin/login": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "AdminLogin",
+        "operationId": "adminLogin",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "username",
+                "password"
+              ],
+              "properties": {
+                "password": {
+                  "description": "密码",
+                  "type": "string"
+                },
+                "username": {
+                  "description": "用户名",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "登录数据",
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "token",
+                    "expireAt"
+                  ],
+                  "properties": {
+                    "expireAt": {
+                      "description": "过期时间戳",
+                      "type": "integer"
+                    },
+                    "token": {
+                      "description": "访问令牌",
+                      "type": "string"
+                    },
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "UserLogin",
+        "operationId": "userLogin",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "username",
+                "password"
+              ],
+              "properties": {
+                "password": {
+                  "description": "密码",
+                  "type": "string"
+                },
+                "username": {
+                  "description": "用户名",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "登录数据",
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "token",
+                    "expireAt"
+                  ],
+                  "properties": {
+                    "expireAt": {
+                      "description": "过期时间戳",
+                      "type": "integer"
+                    },
+                    "token": {
+                      "description": "访问令牌",
+                      "type": "string"
+                    },
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/register": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "UserRegister",
+        "operationId": "userRegister",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "username",
+                "password",
+                "email",
+                "phone"
+              ],
+              "properties": {
+                "email": {
+                  "description": "邮箱",
+                  "type": "string"
+                },
+                "password": {
+                  "description": "密码",
+                  "type": "string"
+                },
+                "phone": {
+                  "description": "手机号",
+                  "type": "string"
+                },
+                "username": {
+                  "description": "用户名",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "注册数据",
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "username"
+                  ],
+                  "properties": {
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    },
+                    "username": {
+                      "description": "用户名",
+                      "type": "string"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/balance": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "GetUserBalance",
+        "operationId": "getUserBalance",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "余额数据",
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "balance"
+                  ],
+                  "properties": {
+                    "balance": {
+                      "description": "余额",
+                      "type": "number"
+                    },
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/info": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "UserInfo",
+        "operationId": "userInfo",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "用户信息",
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "username",
+                    "email",
+                    "phone",
+                    "createdAt"
+                  ],
+                  "properties": {
+                    "createdAt": {
+                      "description": "创建时间",
+                      "type": "integer"
+                    },
+                    "email": {
+                      "description": "邮箱",
+                      "type": "string"
+                    },
+                    "phone": {
+                      "description": "手机号",
+                      "type": "string"
+                    },
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    },
+                    "username": {
+                      "description": "用户名",
+                      "type": "string"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/purchase": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "PurchaseBeer",
+        "operationId": "purchaseBeer",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "required": [
+                "beerType",
+                "quantity"
+              ],
+              "properties": {
+                "beerType": {
+                  "description": "啤酒类型",
+                  "type": "string"
+                },
+                "quantity": {
+                  "description": "数量",
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "购买结果",
+                  "type": "object",
+                  "required": [
+                    "recordId",
+                    "userId",
+                    "beerType",
+                    "quantity",
+                    "amount",
+                    "balance",
+                    "purchaseTime"
+                  ],
+                  "properties": {
+                    "amount": {
+                      "description": "金额",
+                      "type": "number"
+                    },
+                    "balance": {
+                      "description": "余额",
+                      "type": "number"
+                    },
+                    "beerType": {
+                      "description": "啤酒类型",
+                      "type": "string"
+                    },
+                    "purchaseTime": {
+                      "description": "购买时间",
+                      "type": "integer"
+                    },
+                    "quantity": {
+                      "description": "数量",
+                      "type": "integer"
+                    },
+                    "recordId": {
+                      "description": "记录ID",
+                      "type": "integer"
+                    },
+                    "userId": {
+                      "description": "用户ID",
+                      "type": "integer"
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/user/purchase/history": {
+      "get": {
+        "produces": [
+          "application/json"
+        ],
+        "schemes": [
+          "https"
+        ],
+        "summary": "GetUserPurchaseHistory",
+        "operationId": "getUserPurchaseHistory",
+        "responses": {
+          "200": {
+            "description": "",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "description": "响应码",
+                  "type": "integer"
+                },
+                "data": {
+                  "description": "购买记录列表",
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "recordId",
+                      "userId",
+                      "beerType",
+                      "quantity",
+                      "amount",
+                      "purchaseTime"
+                    ],
+                    "properties": {
+                      "amount": {
+                        "description": "金额",
+                        "type": "number"
+                      },
+                      "beerType": {
+                        "description": "啤酒类型",
+                        "type": "string"
+                      },
+                      "purchaseTime": {
+                        "description": "购买时间",
+                        "type": "integer"
+                      },
+                      "quantity": {
+                        "description": "数量",
+                        "type": "integer"
+                      },
+                      "recordId": {
+                        "description": "记录ID",
+                        "type": "integer"
+                      },
+                      "userId": {
+                        "description": "用户ID",
+                        "type": "integer"
+                      }
+                    }
+                  }
+                },
+                "message": {
+                  "description": "响应消息",
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-date": "2025-11-27 08:01:39",
+  "x-description": "This is a goctl generated swagger file.",
+  "x-github": "https://github.com/zeromicro/go-zero",
+  "x-go-zero-doc": "https://go-zero.dev/",
+  "x-goctl-version": "1.9.2"
+}

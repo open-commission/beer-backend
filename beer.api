@@ -1,0 +1,266 @@
+syntax = "v1"
+
+// 基础响应类型
+type BaseResponse {
+	Code    int    `json:"code"` // 响应码
+	Message string `json:"message"` // 响应消息
+}
+
+// 登录请求
+type LoginRequest {
+	Username string `json:"username"` // 用户名
+	Password string `json:"password"` // 密码
+}
+
+// 登录响应
+type LoginResponse {
+	Code    int       `json:"code"` // 响应码
+	Message string    `json:"message"` // 响应消息
+	Data    LoginData `json:"data,omitempty"` // 登录数据
+}
+
+// 登录数据
+type LoginData {
+	UserId   int64  `json:"userId"` // 用户ID
+	Token    string `json:"token"` // 访问令牌
+	ExpireAt int64  `json:"expireAt"` // 过期时间戳
+}
+
+// 注册请求
+type RegisterRequest {
+	Username string `json:"username"` // 用户名
+	Password string `json:"password"` // 密码
+	Email    string `json:"email"` // 邮箱
+	Phone    string `json:"phone"` // 手机号
+}
+
+// 注册响应
+type RegisterResponse {
+	Code    int          `json:"code"` // 响应码
+	Message string       `json:"message"` // 响应消息
+	Data    RegisterData `json:"data,omitempty"` // 注册数据
+}
+
+// 注册数据
+type RegisterData {
+	UserId   int64  `json:"userId"` // 用户ID
+	Username string `json:"username"` // 用户名
+}
+
+// 用户信息响应
+type UserInfoResponse {
+	Code    int      `json:"code"` // 响应码
+	Message string   `json:"message"` // 响应消息
+	Data    UserInfo `json:"data,omitempty"` // 用户信息
+}
+
+// 用户信息
+type UserInfo {
+	UserId    int64  `json:"userId"` // 用户ID
+	Username  string `json:"username"` // 用户名
+	Email     string `json:"email"` // 邮箱
+	Phone     string `json:"phone"` // 手机号
+	CreatedAt int64  `json:"createdAt"` // 创建时间
+}
+
+// 用户余额响应
+type UserBalanceResponse {
+	Code    int         `json:"code"` // 响应码
+	Message string      `json:"message"` // 响应消息
+	Data    BalanceData `json:"data,omitempty"` // 余额数据
+}
+
+// 余额数据
+type BalanceData {
+	UserId  int64   `json:"userId"` // 用户ID
+	Balance float64 `json:"balance"` // 余额
+}
+
+// 购买记录响应
+type PurchaseHistoryResponse {
+	Code    int              `json:"code"` // 响应码
+	Message string           `json:"message"` // 响应消息
+	Data    []PurchaseRecord `json:"data,omitempty"` // 购买记录列表
+}
+
+// 购买记录
+type PurchaseRecord {
+	RecordId     int64   `json:"recordId"` // 记录ID
+	UserId       int64   `json:"userId"` // 用户ID
+	BeerType     string  `json:"beerType"` // 啤酒类型
+	Quantity     int     `json:"quantity"` // 数量
+	Amount       float64 `json:"amount"` // 金额
+	PurchaseTime int64   `json:"purchaseTime"` // 购买时间
+}
+
+// 购买请求
+type PurchaseRequest {
+	BeerType string `json:"beerType"` // 啤酒类型
+	Quantity int    `json:"quantity"` // 数量
+}
+
+// 购买响应
+type PurchaseResponse {
+	Code    int            `json:"code"` // 响应码
+	Message string         `json:"message"` // 响应消息
+	Data    PurchaseResult `json:"data,omitempty"` // 购买结果
+}
+
+// 购买结果
+type PurchaseResult {
+	RecordId     int64   `json:"recordId"` // 记录ID
+	UserId       int64   `json:"userId"` // 用户ID
+	BeerType     string  `json:"beerType"` // 啤酒类型
+	Quantity     int     `json:"quantity"` // 数量
+	Amount       float64 `json:"amount"` // 金额
+	Balance      float64 `json:"balance"` // 余额
+	PurchaseTime int64   `json:"purchaseTime"` // 购买时间
+}
+
+// 用户列表响应
+type UsersListResponse {
+	Code    int              `json:"code"` // 响应码
+	Message string           `json:"message"` // 响应消息
+	Data    []UserInfoSimple `json:"data,omitempty"` // 用户列表
+}
+
+// 简单用户信息
+type UserInfoSimple {
+	UserId   int64   `json:"userId"` // 用户ID
+	Username string  `json:"username"` // 用户名
+	Email    string  `json:"email"` // 邮箱
+	Balance  float64 `json:"balance"` // 余额
+}
+
+// 管理用户余额请求
+type ManageUserBalanceRequest {
+	UserId    int64   `json:"userId"` // 用户ID
+	Operation string  `json:"operation"` // 操作类型: add/subtract/set
+	Amount    float64 `json:"amount"` // 金额
+}
+
+// 设备状态响应
+type DeviceStatusResponse {
+	Code    int          `json:"code"` // 响应码
+	Message string       `json:"message"` // 响应消息
+	Data    DeviceStatus `json:"data,omitempty"` // 设备状态
+}
+
+// 设备状态
+type DeviceStatus {
+	DeviceId    string  `json:"deviceId"` // 设备ID
+	Status      string  `json:"status"` // 状态: running/stopped/error
+	Temperature float64 `json:"temperature"` // 温度
+	Humidity    float64 `json:"humidity"` // 湿度
+	LastUpdated int64   `json:"lastUpdated"` // 最后更新时间
+}
+
+// 设备控制请求
+type DeviceControlRequest {
+	DeviceId string `json:"deviceId"` // 设备ID
+}
+
+// 报警策略请求
+type AlertPolicyRequest {
+	PolicyId  int64   `json:"policyId,omitempty"` // 策略ID（更新时使用）
+	Name      string  `json:"name"` // 策略名称
+	Condition string  `json:"condition"` // 触发条件
+	Threshold float64 `json:"threshold"` // 阈值
+	Action    string  `json:"action"` // 动作
+}
+
+// 处理报警请求
+type HandleAlertRequest {
+	AlertId int64  `json:"alertId"` // 报警ID
+	Action  string `json:"action"` // 处理动作
+	Remark  string `json:"remark"` // 备注
+}
+
+// 管理购买信息请求
+type ManagePurchaseRequest {
+	RecordId int64   `json:"recordId,omitempty"` // 记录ID（更新时使用）
+	UserId   int64   `json:"userId"` // 用户ID
+	BeerType string  `json:"beerType"` // 啤酒类型
+	Quantity int     `json:"quantity"` // 数量
+	Amount   float64 `json:"amount"` // 金额
+}
+
+// 管理用户请求
+type ManageUserRequest {
+	UserId   int64  `json:"userId,omitempty"` // 用户ID（更新时使用）
+	Username string `json:"username"` // 用户名
+	Email    string `json:"email"` // 邮箱
+	Phone    string `json:"phone"` // 手机号
+	Status   string `json:"status"` // 状态: active/inactive
+}
+
+// 主服务接口
+service beer-api {
+	// 用户相关接口
+	// 获取用户信息
+	@handler UserInfo
+	get /user/info returns (UserInfoResponse)
+
+	// 获取用户余额
+	@handler GetUserBalance
+	get /user/balance returns (UserBalanceResponse)
+
+	// 获取购买记录
+	@handler GetUserPurchaseHistory
+	get /user/purchase/history returns (PurchaseHistoryResponse)
+
+	// 购买啤酒
+	@handler PurchaseBeer
+	post /user/purchase (PurchaseRequest) returns (PurchaseResponse)
+
+	// 管理员相关接口
+	// 获取所有用户列表
+	@handler GetUsersList
+	get /admin/users returns (UsersListResponse)
+
+	// 管理用户余额
+	@handler ManageUserBalance
+	put /admin/user/balance (ManageUserBalanceRequest) returns (BaseResponse)
+
+	// 查看设备状态
+	@handler GetDeviceStatus
+	get /admin/device/status returns (DeviceStatusResponse)
+
+	// 手动启动设备
+	@handler StartDevice
+	post /admin/device/start (DeviceControlRequest) returns (BaseResponse)
+
+	// 手动停止设备
+	@handler StopDevice
+	post /admin/device/stop (DeviceControlRequest) returns (BaseResponse)
+
+	// 设置报警策略
+	@handler SetAlertPolicy
+	post /admin/alert/policy (AlertPolicyRequest) returns (BaseResponse)
+
+	// 处理报警
+	@handler HandleAlert
+	post /admin/alert/handle (HandleAlertRequest) returns (BaseResponse)
+
+	// 管理购买信息
+	@handler ManagePurchaseInfo
+	put /admin/purchase (ManagePurchaseRequest) returns (BaseResponse)
+
+	// 管理用户
+	@handler ManageUser
+	put /admin/user (ManageUserRequest) returns (BaseResponse)
+
+	// 认证相关接口
+	// 用户登录
+	@handler UserLogin
+	post /auth/login (LoginRequest) returns (LoginResponse)
+
+	// 用户注册
+	@handler UserRegister
+	post /auth/register (RegisterRequest) returns (RegisterResponse)
+
+	// 管理员登录
+	@handler AdminLogin
+	post /auth/admin/login (LoginRequest) returns (LoginResponse)
+}
+

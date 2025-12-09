@@ -27,7 +27,13 @@ func NewStopDeviceLogic(ctx context.Context, svcCtx *svc.ServiceContext) *StopDe
 }
 
 func (l *StopDeviceLogic) StopDevice(req *types.DeviceControlRequest) (resp *types.BaseResponse, err error) {
-	// todo: add your logic here and delete this line
+	// 模拟停止设备操作
+	// 在实际项目中，这里会调用硬件接口或者发送指令给设备
 
-	return
+	resp = &types.BaseResponse{
+		Code:    0,
+		Message: "设备停止成功",
+	}
+
+	return resp, nil
 }

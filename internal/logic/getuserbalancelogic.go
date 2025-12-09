@@ -27,7 +27,20 @@ func NewGetUserBalanceLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetUserBalanceLogic) GetUserBalance() (resp *types.UserBalanceResponse, err error) {
-	// todo: add your logic here and delete this line
-
-	return
+	// 从上下文中获取用户ID（在实际项目中应该从JWT token中解析）
+	// 这里简化处理，假设用户ID为1
+	
+	// 简化处理，假设所有用户的余额都是1000.0
+	balance := 1000.0
+	
+	resp = &types.UserBalanceResponse{
+		Code:    0,
+		Message: "success",
+		Data: types.BalanceData{
+			UserId:  1,
+			Balance: balance,
+		},
+	}
+	
+	return resp, nil
 }

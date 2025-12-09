@@ -27,7 +27,13 @@ func NewHandleAlertLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Handl
 }
 
 func (l *HandleAlertLogic) HandleAlert(req *types.HandleAlertRequest) (resp *types.BaseResponse, err error) {
-	// todo: add your logic here and delete this line
+	// 模拟处理告警操作
+	// 在实际项目中，这里会更新告警状态、记录处理日志等
+	
+	resp = &types.BaseResponse{
+		Code:    0,
+		Message: "告警处理成功",
+	}
 
-	return
+	return resp, nil
 }

@@ -27,7 +27,13 @@ func NewSetAlertPolicyLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Se
 }
 
 func (l *SetAlertPolicyLogic) SetAlertPolicy(req *types.AlertPolicyRequest) (resp *types.BaseResponse, err error) {
-	// todo: add your logic here and delete this line
+	// 模拟设置告警策略操作
+	// 在实际项目中，这里会保存告警策略到数据库
 
-	return
+	resp = &types.BaseResponse{
+		Code:    0,
+		Message: "告警策略设置成功",
+	}
+
+	return resp, nil
 }

@@ -27,7 +27,13 @@ func NewStartDeviceLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Start
 }
 
 func (l *StartDeviceLogic) StartDevice(req *types.DeviceControlRequest) (resp *types.BaseResponse, err error) {
-	// todo: add your logic here and delete this line
+	// 模拟启动设备操作
+	// 在实际项目中，这里会调用硬件接口或者发送指令给设备
 
-	return
+	resp = &types.BaseResponse{
+		Code:    0,
+		Message: "设备启动成功",
+	}
+
+	return resp, nil
 }

@@ -6,9 +6,9 @@ package handler
 import (
 	"net/http"
 
+	"beer/internal/base"
 	"beer/internal/logic"
 	"beer/internal/svc"
-	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
 func GetDeviceStatusHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
@@ -16,9 +16,9 @@ func GetDeviceStatusHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 		l := logic.NewGetDeviceStatusLogic(r.Context(), svcCtx)
 		resp, err := l.GetDeviceStatus()
 		if err != nil {
-			httpx.ErrorCtx(r.Context(), w, err)
+			base.Fail(w, err.Error())
 		} else {
-			httpx.OkJsonCtx(r.Context(), w, resp)
+			base.Success(w, resp)
 		}
 	}
 }

@@ -1,6 +1,10 @@
 package mysql
 
-import "github.com/zeromicro/go-zero/core/stores/sqlx"
+import (
+	"context"
+	
+	"github.com/zeromicro/go-zero/core/stores/sqlx"
+)
 
 var _ PurchaseRecordModel = (*customPurchaseRecordModel)(nil)
 
@@ -10,6 +14,7 @@ type (
 	PurchaseRecordModel interface {
 		purchaseRecordModel
 		withSession(session sqlx.Session) PurchaseRecordModel
+		FindByUserId(ctx context.Context, userId int64) ([]*PurchaseRecord, error)
 	}
 
 	customPurchaseRecordModel struct {
@@ -26,4 +31,12 @@ func NewPurchaseRecordModel(conn sqlx.SqlConn) PurchaseRecordModel {
 
 func (m *customPurchaseRecordModel) withSession(session sqlx.Session) PurchaseRecordModel {
 	return NewPurchaseRecordModel(sqlx.NewSqlConnFromSession(session))
+}
+
+// FindByUserId 根据用户ID查找购买记录
+func (m *customPurchaseRecordModel) FindByUserId(ctx context.Context, userId int64) ([]*PurchaseRecord, error) {
+	query := `select ` + purchaseRecordRows + ` from ` + m.table + ` where user_id = ? order by purchase_time desc`
+	var resp []*PurchaseRecord
+	err := m.conn.QueryRowsCtx(ctx, &resp, query, userId)
+	return resp, err
 }

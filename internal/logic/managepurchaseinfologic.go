@@ -27,7 +27,13 @@ func NewManagePurchaseInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext)
 }
 
 func (l *ManagePurchaseInfoLogic) ManagePurchaseInfo(req *types.ManagePurchaseRequest) (resp *types.BaseResponse, err error) {
-	// todo: add your logic here and delete this line
+	// 模拟管理购买信息操作
+	// 在实际项目中，这里会创建或更新购买记录
 
-	return
+	resp = &types.BaseResponse{
+		Code:    0,
+		Message: "购买信息管理成功",
+	}
+
+	return resp, nil
 }

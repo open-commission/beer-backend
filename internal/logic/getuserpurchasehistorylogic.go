@@ -27,8 +27,7 @@ func NewGetUserPurchaseHistoryLogic(ctx context.Context, svcCtx *svc.ServiceCont
 }
 
 func (l *GetUserPurchaseHistoryLogic) GetUserPurchaseHistory() (resp *types.PurchaseHistoryResponse, err error) {
-	// 从上下文中获取用户ID（在实际项目中应该从JWT token中解析）
-	// 这里简化处理，假设用户ID为1
+	// 默认管理员用户 ID 固定为 1
 	userId := int64(1)
 
 	// 查询用户的购买记录

@@ -4,8 +4,10 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
+	"time"
 
 	"beer/internal/config"
 	"beer/internal/handler"
@@ -30,5 +32,12 @@ func main() {
 	handler.RegisterHandlers(server, ctx)
 
 	fmt.Printf("Starting server at %s:%d...\n", c.Host, c.Port)
+	
+	// 先启动服务器，然后延迟启动硬件模拟器
+	go func() {
+		time.Sleep(2 * time.Second)
+		ctx.HardwareSimulator.Start(context.Background())
+	}()
+
 	server.Start()
 }

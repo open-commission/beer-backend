@@ -4,6 +4,7 @@
 package handler
 
 import (
+	"context"
 	"net/http"
 
 	"beer/internal/svc"
@@ -11,9 +12,26 @@ import (
 	"github.com/zeromicro/go-zero/rest"
 )
 
+// FakeUserMiddleware 假用户中间件，自动设置用户 ID 为 1
+func FakeUserMiddleware(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		// 设置假用户 ID 为 1
+		ctx := context.WithValue(r.Context(), "userId", int64(1))
+		next(w, r.WithContext(ctx))
+	}
+}
+
 func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
+	// 使用假用户中间件
+	server.Use(FakeUserMiddleware)
+
 	server.AddRoutes(
 		[]rest.Route{
+			{
+				Method:  http.MethodGet,
+				Path:    "/database/init",
+				Handler: DatabaseInitHandler(serverCtx),
+			},
 			{
 				Method:  http.MethodPost,
 				Path:    "/admin/alert/handle",
@@ -60,21 +78,6 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Handler: GetUsersListHandler(serverCtx),
 			},
 			{
-				Method:  http.MethodPost,
-				Path:    "/auth/admin/login",
-				Handler: AdminLoginHandler(serverCtx),
-			},
-			{
-				Method:  http.MethodPost,
-				Path:    "/auth/login",
-				Handler: UserLoginHandler(serverCtx),
-			},
-			{
-				Method:  http.MethodPost,
-				Path:    "/auth/register",
-				Handler: UserRegisterHandler(serverCtx),
-			},
-			{
 				Method:  http.MethodGet,
 				Path:    "/user/balance",
 				Handler: GetUserBalanceHandler(serverCtx),
@@ -93,6 +96,34 @@ func RegisterHandlers(server *rest.Server, serverCtx *svc.ServiceContext) {
 				Method:  http.MethodGet,
 				Path:    "/user/purchase/history",
 				Handler: GetUserPurchaseHistoryHandler(serverCtx),
+			},
+			// 用户充值
+			{
+				Method:  http.MethodPost,
+				Path:    "/user/recharge",
+				Handler: UserRechargeHandler(serverCtx),
+			},
+			// 设备高级控制
+			{
+				Method:  http.MethodPost,
+				Path:    "/admin/device/control",
+				Handler: DeviceControlAdvancedHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/admin/device/status/advanced",
+				Handler: GetDeviceStatusAdvancedHandler(serverCtx),
+			},
+			// 报警列表
+			{
+				Method:  http.MethodGet,
+				Path:    "/admin/alert/policy/list",
+				Handler: GetAlertPolicyListHandler(serverCtx),
+			},
+			{
+				Method:  http.MethodGet,
+				Path:    "/admin/alert/record/list",
+				Handler: GetAlertRecordListHandler(serverCtx),
 			},
 		},
 	)

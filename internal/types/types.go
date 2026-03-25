@@ -4,7 +4,7 @@
 package types
 
 type AlertPolicyRequest struct {
-	PolicyId  int64   `json:"policyId,omitempty"` // 策略ID（更新时使用）
+	PolicyId  int64   `json:"policyId,omitempty"` // 策略 ID（更新时使用）
 	Name      string  `json:"name"`               // 策略名称
 	Condition string  `json:"condition"`          // 触发条件
 	Threshold float64 `json:"threshold"`          // 阈值
@@ -12,7 +12,7 @@ type AlertPolicyRequest struct {
 }
 
 type BalanceData struct {
-	UserId  int64   `json:"userId"`  // 用户ID
+	UserId  int64   `json:"userId"`  // 用户 ID
 	Balance float64 `json:"balance"` // 余额
 }
 
@@ -22,12 +22,12 @@ type BaseResponse struct {
 }
 
 type DeviceControlRequest struct {
-	DeviceId string `json:"deviceId"` // 设备ID
+	DeviceId string `json:"deviceId"` // 设备 ID
 }
 
 type DeviceStatus struct {
-	DeviceId    string  `json:"deviceId"`    // 设备ID
-	Status      string  `json:"status"`      // 状态: running/stopped/error
+	DeviceId    string  `json:"deviceId"`    // 设备 ID
+	Status      string  `json:"status"`      // 状态：running/stopped/error
 	Temperature float64 `json:"temperature"` // 温度
 	Humidity    float64 `json:"humidity"`    // 湿度
 	LastUpdated int64   `json:"lastUpdated"` // 最后更新时间
@@ -40,13 +40,13 @@ type DeviceStatusResponse struct {
 }
 
 type HandleAlertRequest struct {
-	AlertId int64  `json:"alertId"` // 报警ID
+	AlertId int64  `json:"alertId"` // 报警 ID
 	Action  string `json:"action"`  // 处理动作
 	Remark  string `json:"remark"`  // 备注
 }
 
 type LoginData struct {
-	UserId   int64  `json:"userId"`   // 用户ID
+	UserId   int64  `json:"userId"`   // 用户 ID
 	Token    string `json:"token"`    // 访问令牌
 	ExpireAt int64  `json:"expireAt"` // 过期时间戳
 }
@@ -63,25 +63,25 @@ type LoginResponse struct {
 }
 
 type ManagePurchaseRequest struct {
-	RecordId int64   `json:"recordId,omitempty"` // 记录ID（更新时使用）
-	UserId   int64   `json:"userId"`             // 用户ID
+	RecordId int64   `json:"recordId,omitempty"` // 记录 ID（更新时使用）
+	UserId   int64   `json:"userId"`             // 用户 ID
 	BeerType string  `json:"beerType"`           // 啤酒类型
 	Quantity int     `json:"quantity"`           // 数量
 	Amount   float64 `json:"amount"`             // 金额
 }
 
 type ManageUserBalanceRequest struct {
-	UserId    int64   `json:"userId"`    // 用户ID
-	Operation string  `json:"operation"` // 操作类型: add/subtract/set
+	UserId    int64   `json:"userId"`    // 用户 ID
+	Operation string  `json:"operation"` // 操作类型：add/subtract/set
 	Amount    float64 `json:"amount"`    // 金额
 }
 
 type ManageUserRequest struct {
-	UserId   int64  `json:"userId,omitempty"` // 用户ID（更新时使用）
+	UserId   int64  `json:"userId,omitempty"` // 用户 ID（更新时使用）
 	Username string `json:"username"`         // 用户名
 	Email    string `json:"email"`            // 邮箱
 	Phone    string `json:"phone"`            // 手机号
-	Status   string `json:"status"`           // 状态: active/inactive
+	Status   string `json:"status"`           // 状态：active/inactive
 }
 
 type PurchaseHistoryResponse struct {
@@ -91,8 +91,8 @@ type PurchaseHistoryResponse struct {
 }
 
 type PurchaseRecord struct {
-	RecordId     int64   `json:"recordId"`     // 记录ID
-	UserId       int64   `json:"userId"`       // 用户ID
+	RecordId     int64   `json:"recordId"`     // 记录 ID
+	UserId       int64   `json:"userId"`       // 用户 ID
 	BeerType     string  `json:"beerType"`     // 啤酒类型
 	Quantity     int     `json:"quantity"`     // 数量
 	Amount       float64 `json:"amount"`       // 金额
@@ -100,8 +100,10 @@ type PurchaseRecord struct {
 }
 
 type PurchaseRequest struct {
-	BeerType string `json:"beerType"` // 啤酒类型
-	Quantity int    `json:"quantity"` // 数量
+	BeerType string  `json:"beerType"` // 啤酒类型
+	Quantity int     `json:"quantity"` // 数量
+	Volume   int     `json:"volume"`   // 体积（毫升）
+	Amount   float64 `json:"amount"`   // 金额
 }
 
 type PurchaseResponse struct {
@@ -111,17 +113,18 @@ type PurchaseResponse struct {
 }
 
 type PurchaseResult struct {
-	RecordId     int64   `json:"recordId"`     // 记录ID
-	UserId       int64   `json:"userId"`       // 用户ID
+	RecordId     int64   `json:"recordId"`     // 记录 ID
+	UserId       int64   `json:"userId"`       // 用户 ID
 	BeerType     string  `json:"beerType"`     // 啤酒类型
 	Quantity     int     `json:"quantity"`     // 数量
+	Volume       int     `json:"volume"`       // 体积（毫升）
 	Amount       float64 `json:"amount"`       // 金额
 	Balance      float64 `json:"balance"`      // 余额
 	PurchaseTime int64   `json:"purchaseTime"` // 购买时间
 }
 
 type RegisterData struct {
-	UserId   int64  `json:"userId"`   // 用户ID
+	UserId   int64  `json:"userId"`   // 用户 ID
 	Username string `json:"username"` // 用户名
 }
 
@@ -145,7 +148,7 @@ type UserBalanceResponse struct {
 }
 
 type UserInfo struct {
-	UserId    int64  `json:"userId"`    // 用户ID
+	UserId    int64  `json:"userId"`    // 用户 ID
 	Username  string `json:"username"`  // 用户名
 	Email     string `json:"email"`     // 邮箱
 	Phone     string `json:"phone"`     // 手机号
@@ -159,7 +162,7 @@ type UserInfoResponse struct {
 }
 
 type UserInfoSimple struct {
-	UserId   int64   `json:"userId"`   // 用户ID
+	UserId   int64   `json:"userId"`   // 用户 ID
 	Username string  `json:"username"` // 用户名
 	Email    string  `json:"email"`    // 邮箱
 	Balance  float64 `json:"balance"`  // 余额
@@ -169,4 +172,77 @@ type UsersListResponse struct {
 	Code    int              `json:"code"`           // 响应码
 	Message string           `json:"message"`        // 响应消息
 	Data    []UserInfoSimple `json:"data,omitempty"` // 用户列表
+}
+
+// ============ 用户充值相关 ============
+type RechargeRequest struct {
+	UserId int64   `json:"userId"` // 用户 ID
+	Amount float64 `json:"amount"` // 充值金额
+}
+
+type RechargeResponse struct {
+	Code    int         `json:"code"`           // 响应码
+	Message string      `json:"message"`        // 响应消息
+	Data    BalanceData `json:"data,omitempty"` // 余额数据
+}
+
+// ============ 设备管理相关 ============
+type DeviceControlAdvancedRequest struct {
+	DeviceId string  `json:"deviceId"` // 设备 ID
+	Action   string  `json:"action"`   // 控制动作：heat/cool/flow_speed
+	Value    float64 `json:"value"`    // 控制值
+}
+
+type DeviceStatusAdvanced struct {
+	DeviceId    string  `json:"deviceId"`    // 设备 ID
+	Status      string  `json:"status"`      // 状态：running/stopped/error
+	Temperature float64 `json:"temperature"` // 温度（摄氏度）
+	WaterLevel  string  `json:"waterLevel"`  // 水位：normal/danger
+	FlowSpeed   float64 `json:"flowSpeed"`   // 流速（升/分钟）
+	LastUpdated int64   `json:"lastUpdated"` // 最后更新时间
+}
+
+type DeviceStatusAdvancedResponse struct {
+	Code    int                  `json:"code"`           // 响应码
+	Message string               `json:"message"`        // 响应消息
+	Data    DeviceStatusAdvanced `json:"data,omitempty"` // 设备状态
+}
+
+// ============ 报警配置相关 ============
+type AlertPolicyListResponse struct {
+	Code    int               `json:"code"`           // 响应码
+	Message string            `json:"message"`        // 响应消息
+	Data    []AlertPolicyInfo `json:"data,omitempty"` // 报警策略列表
+}
+
+type AlertPolicyInfo struct {
+	PolicyId  int64   `json:"policyId"`  // 策略 ID
+	Name      string  `json:"name"`      // 策略名称
+	Condition string  `json:"condition"` // 触发条件
+	Threshold float64 `json:"threshold"` // 阈值
+	Action    string  `json:"action"`    // 动作
+	CreatedAt int64   `json:"createdAt"` // 创建时间
+}
+
+// ============ 报警列表相关 ============
+type AlertRecordListResponse struct {
+	Code    int                `json:"code"`           // 响应码
+	Message string             `json:"message"`        // 响应消息
+	Data    []AlertRecordInfo  `json:"data,omitempty"` // 报警记录列表
+}
+
+type AlertRecordInfo struct {
+	AlertId      int64   `json:"alertId"`      // 报警 ID
+	PolicyId     int64   `json:"policyId"`     // 策略 ID
+	PolicyName   string  `json:"policyName"`   // 策略名称
+	DeviceId     string  `json:"deviceId"`     // 设备 ID
+	Condition    string  `json:"condition"`    // 触发条件
+	CurrentValue float64 `json:"currentValue"` // 当前值
+	Threshold    float64 `json:"threshold"`    // 阈值
+	Status       string  `json:"status"`       // 状态：pending/handled
+	TriggeredAt  int64   `json:"triggeredAt"`  // 触发时间
+	HandledAt    int64   `json:"handledAt"`    // 处理时间
+	Handler      string  `json:"handler"`      // 处理人
+	Action       string  `json:"action"`       // 处理动作
+	Remark       string  `json:"remark"`       // 备注
 }

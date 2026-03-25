@@ -14,16 +14,16 @@ import (
 	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
-func UserLoginHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
+func UserRechargeHandler(svcCtx *svc.ServiceContext) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
-		var req types.LoginRequest
+		var req types.RechargeRequest
 		if err := httpx.Parse(r, &req); err != nil {
 			base.Fail(w, err.Error())
 			return
 		}
 
-		l := logic.NewUserLoginLogic(r.Context(), svcCtx)
-		resp, err := l.UserLogin(&req)
+		l := logic.NewUserRechargeLogic(r.Context(), svcCtx)
+		resp, err := l.UserRecharge(&req)
 		if err != nil {
 			base.Fail(w, err.Error())
 		} else {
